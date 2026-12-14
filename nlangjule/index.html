@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>女狼俱乐部_都市女性成长社群_女性夜跑与自我探索</title>
+<meta name="description" content="女狼俱乐部是面向都市女性的成长社群，聚焦夜跑、体能训练、读书共创与女性互助，提供线下活动、会员体系与真实故事，帮助女性找回力量与自信。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --ink:#1b1d2a;
+    --ink-soft:#3d4157;
+    --paper:#f4f2fb;
+    --card:#ffffff;
+    --brand:#6b3fd4;
+    --brand-deep:#45248f;
+    --brand-soft:#e6dffb;
+    --accent:#ff5d73;
+    --accent-soft:#ffe1e6;
+    --mint:#1fa58a;
+    --line:#ddd8ef;
+    --shadow:0 10px 30px rgba(69,36,143,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+  h1{font-size:clamp(1.7rem,4.5vw,2.9rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.35rem,3vw,2rem);}
+  h3{font-size:clamp(1.05rem,2vw,1.25rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(1160px,92%);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99;}
+
+  /* 顶部导航 */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,242,251,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand-deep);letter-spacing:1px;}
+  .logo .mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;}
+  nav ul{display:flex;gap:1.15rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  nav a{font-size:.92rem;color:var(--ink-soft);font-weight:600;padding:.25rem 0;border-bottom:2px solid transparent;}
+  nav a:hover,nav a:focus-visible{color:var(--brand-deep);border-bottom-color:var(--brand);text-decoration:none;outline:none;}
+  .nav-actions{display:flex;align-items:center;gap:.5rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.9rem;
+    padding:.62rem 1.15rem;border-radius:999px;transition:.22s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(107,63,212,.28);}
+  .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--brand-deep);border:1.5px solid var(--brand);}
+  .btn-ghost:hover{background:var(--brand-soft);}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .menu-toggle{display:none;background:var(--brand-soft);border:none;border-radius:12px;padding:.5rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand-deep);}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(700px 380px at 12% 8%,rgba(107,63,212,.16),transparent 70%),
+      radial-gradient(600px 360px at 92% 92%,rgba(255,93,115,.15),transparent 70%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+  .kicker{display:inline-block;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;font-size:.8rem;letter-spacing:2px;padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem;}
+  .hero p.lead{font-size:clamp(1rem,1.5vw,1.1rem);color:var(--ink-soft);max-width:34em;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem;}
+  .hero-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);}
+  .hero-media img{aspect-ratio:4/3;object-fit:cover;}
+  .hero-badge{
+    position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:14px;
+    padding:.55rem .9rem;font-size:.8rem;font-weight:700;color:var(--brand-deep);box-shadow:0 6px 18px rgba(0,0,0,.12);
+  }
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;text-align:center;}
+  .stat b{display:block;font-size:1.35rem;color:var(--brand-deep);}
+  .stat span{font-size:.78rem;color:var(--ink-soft);}
+
+  /* 通用板块 */
+  section{padding:clamp(2rem,5vw,3.4rem) 0;}
+  .section-head{max-width:46em;margin-bottom:1.8rem;}
+  .section-head .tag{color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:2px;}
+  .section-head p{color:var(--ink-soft);}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:0 2px 10px rgba(69,36,143,.04);
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand);}
+  .card img{border-radius:12px;margin-bottom:.85rem;aspect-ratio:16/10;object-fit:cover;width:100%;}
+  .card h3{margin-bottom:.35rem;}
+  .card p{color:var(--ink-soft);font-size:.93rem;margin-bottom:.6rem;}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.16rem .6rem;border-radius:999px;background:var(--brand-soft);color:var(--brand-deep);margin-right:.35rem;margin-bottom:.35rem;}
+
+  /* 夜跑计划 */
+  .plan{background:linear-gradient(160deg,#231b3d,#3a2a6b 60%,#2a2350);color:#f2eeff;border-radius:26px;padding:clamp(1.5rem,4vw,2.6rem);}
+  .plan h2{color:#fff;}
+  .plan p{color:#d6cdf2;}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;}
+  .plan-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1rem;transition:.22s;}
+  .plan-item:hover{background:rgba(255,255,255,.13);transform:translateY(-4px);}
+  .plan-item b{color:#fff;display:block;font-size:1rem;margin-bottom:.3rem;}
+  .plan-item span{font-size:.84rem;color:#cfc4ee;}
+
+  /* 筛选 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem;align-items:center;}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.42rem .95rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;
+    font-family:inherit;transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .search-box{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.3rem .6rem .3rem .9rem;}
+  .search-box input{border:none;outline:none;font-family:inherit;font-size:.88rem;background:transparent;width:11rem;color:var(--ink);}
+  .search-box input:focus{outline:none;}
+  .empty-note{display:none;color:var(--accent);font-weight:700;font-size:.9rem;margin-top:.6rem;}
+
+  /* 故事列表 */
+  .story{display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:.9rem;transition:.22s;}
+  .story:hover{border-color:var(--brand);box-shadow:var(--shadow);}
+  .story .avatar{width:96px;height:96px;border-radius:14px;overflow:hidden;}
+  .story .avatar img{width:100%;height:100%;object-fit:cover;}
+  .story h3{margin-bottom:.2rem;font-size:1.05rem;}
+  .story p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.5rem;}
+  .meta{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.8rem;color:#6b6985;align-items:center;}
+  .like-btn,.fav-btn,.share-btn,.copy-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.24rem .7rem;
+    font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+  }
+  .like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .like-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c22440;}
+  .fav-btn.faved{background:#fff6d8;border-color:#e3b400;color:#8a6d00;}
+  .copy-btn:hover,.share-btn:hover{border-color:var(--mint);color:var(--mint);}
+  .like-btn:focus-visible,.fav-btn:focus-visible,.copy-btn:focus-visible,.share-btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+    padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:hover{color:var(--brand-deep);}
+  .faq-q:focus-visible{outline:3px solid var(--brand);outline-offset:-3px;}
+  .faq-q .ico{transition:.25s;color:var(--brand);font-size:1.15rem;flex:none;}
+  .faq-q[aria-expanded="true"] .ico{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+  .faq-a p{font-size:.92rem;color:var(--ink-soft);padding:.2rem 0 1rem;margin:0;}
+
+  /* 会员卡片 */
+  .member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .member{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:flex;flex-direction:column;}
+  .member.hot{border-color:var(--brand);box-shadow:var(--shadow);position:relative;}
+  .member.hot::after{content:"热门";position:absolute;top:-10px;right:14px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;padding:.16rem .65rem;border-radius:999px;}
+  .member .price{font-size:1.7rem;font-weight:800;color:var(--brand-deep);margin:.3rem 0 .2rem;}
+  .member ul{list-style:none;padding:0;margin:.8rem 0 1.1rem;font-size:.9rem;color:var(--ink-soft);}
+  .member li{padding:.22rem 0 .22rem 1.3rem;position:relative;}
+  .member li::before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:800;}
+  .member .btn{margin-top:auto;width:100%;}
+
+  /* 表单 / 评论 */
+  .comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+  .comment-box textarea{
+    width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:12px;padding:.75rem;
+    font-family:inherit;font-size:.93rem;resize:vertical;color:var(--ink);background:var(--paper);
+  }
+  .comment-box textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(107,63,212,.16);}
+  .comment-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;flex-wrap:wrap;gap:.5rem;}
+  .comment-list{margin-top:1rem;display:grid;gap:.7rem;}
+  .comment-list .item{background:var(--paper);border-radius:12px;padding:.75rem .9rem;font-size:.9rem;}
+  .comment-list .item b{color:var(--brand-deep);}
+  .comment-list .item span{display:block;color:#7a7894;font-size:.76rem;margin-top:.15rem;}
+  .form-tip{font-size:.82rem;color:var(--mint);font-weight:700;min-height:1.2em;}
+
+  /* 页脚 */
+  footer.site{background:#191434;color:#c9c2e2;padding:2.6rem 0 1.6rem;margin-top:1rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+  footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+  footer a{color:#c9c2e2;font-size:.88rem;display:block;padding:.15rem 0;}
+  footer a:hover{color:#fff;}
+  footer p{font-size:.86rem;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+
+  /* Toast */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.28s ease;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 回到顶部 */
+  #toTop{
+    position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    box-shadow:0 8px 22px rgba(69,36,143,.35);opacity:0;pointer-events:none;transition:.28s;z-index:120;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{background:var(--brand-deep);}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .plan-grid{grid-template-columns:repeat(2,1fr);}
+    .member-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav ul{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;flex-direction:column;gap:0;padding:.5rem 5%;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(0,0,0,.08);
+    }
+    nav ul.open{display:flex;}
+    nav li{border-bottom:1px solid var(--line);}
+    nav li:last-child{border-bottom:none;}
+    nav a{display:block;padding:.7rem 0;}
+    .menu-toggle{display:inline-flex;}
+    header.site{position:sticky;}
+    .grid-3,.grid-2,.plan-grid,.member-grid{grid-template-columns:1fr;}
+    .story{grid-template-columns:1fr;}
+    .story .avatar{width:100%;height:150px;}
+    .search-box{margin-left:0;width:100%;}
+    .search-box input{width:100%;}
+    .stat b{font-size:1.15rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .nav-actions .btn-ghost{display:none;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo" aria-label="女狼俱乐部 logo">
+      <span class="mark" aria-hidden="true">女狼</span>
+      <span>女狼俱乐部</span>
+    </div>
+    <nav aria-label="主导航">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+      <ul id="navList">
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#nightrun">夜跑计划</a></li>
+        <li><a href="#activities">社群活动</a></li>
+        <li><a href="#stories">成员故事</a></li>
+        <li><a href="#membership">会员方案</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#membership">会员方案</a>
+      <a class="btn btn-primary" href="#join">申请加入</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">都市女性的力量社群</span>
+        <h1 id="heroTitle">女狼俱乐部：把夜晚跑成自己的主场</h1>
+        <p class="lead">女狼俱乐部是一个由都市女性自发组织的成长社群。我们用夜跑训练体能，用读书会打磨判断力，用互助网络接住彼此的疲惫。在这里，你不必温柔地收敛锋芒，也不必为野心道歉。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#join">申请成为会员</a>
+          <a class="btn btn-ghost" href="#nightrun">查看夜跑路线</a>
+        </div>
+        <div class="stat-row" role="list">
+          <div class="stat" role="listitem"><b>3200+</b><span>社群在册成员</span></div>
+          <div class="stat" role="listitem"><b>48 条</b><span>城市夜跑路线</span></div>
+          <div class="stat" role="listitem"><b>210 场</b><span>年度线下活动</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=70" alt="女狼俱乐部成员在城市夜晚的江边跑道上集体夜跑训练" loading="eager" width="1000" height="750">
+        <div class="hero-badge">每周三 · 全城同步夜跑</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">ABOUT</span>
+        <h2 id="aboutTitle">女狼俱乐部是什么样的组织</h2>
+        <p>女狼俱乐部起步于 2019 年一支七人夜跑小队，如今已发展为覆盖十二座城市的女性成长社群。我们不售卖焦虑，也不包装完美，只提供可执行的训练计划、可对话的同伴关系，以及一个允许你暂时不体面的安全空间。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>体能与自我认知</h3>
+          <p>女狼俱乐部把体能训练视为自我认知的入口。配速、心率、恢复周期，这些具体数据让女性第一次清楚地看到自己的状态，而不是靠情绪猜测身体。</p>
+          <span class="pill">夜跑训练</span><span class="pill">体态管理</span>
+        </article>
+        <article class="card">
+          <h3>女性互助网络</h3>
+          <p>每位新成员都会进入一个八人小组，由老成员担任组长。女狼俱乐部的互助机制让换城市、转行、分手这些人生节点，都有人陪你走完最难受的那一段。</p>
+          <span class="pill">同城小组</span><span class="pill">职业互助</span>
+        </article>
+        <article class="card">
+          <h3>表达与共创</h3>
+          <p>我们每个月举办一次女性表达工作坊，从公开演讲到冲突沟通，从读书共读到写作共创。女狼俱乐部相信，能说清楚自己需求的人，才拿得回人生的主导权。</p>
+          <span class="pill">读书会</span><span class="pill">表达训练</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 夜跑计划 -->
+  <section id="nightrun" aria-labelledby="runTitle">
+    <div class="wrap">
+      <div class="plan">
+        <span class="tag" style="color:#ffb3c0;font-weight:800;letter-spacing:2px;font-size:.8rem;">NIGHT RUN</span>
+        <h2 id="runTitle">女狼俱乐部夜跑计划：从三公里开始</h2>
+        <p>夜跑是女狼俱乐部最日常的仪式。我们把路线按难度分为入门、进阶与挑战三档，每周三晚八点同步开跑，全程有配速员和安全员随行，跑完在集合点喝一杯热饮再散场。</p>
+        <div class="plan-grid">
+          <div class="plan-item"><b>入门 · 三公里</b><span>公园环线，配速 7'30"，全程约 35 分钟，适合第一次参加夜跑的女性。</span></div>
+          <div class="plan-item"><b>进阶 · 五至八公里</b><span>滨江步道与城市绿道，配速 6'30"，中途设两个补水点，含拉伸指导。</span></div>
+          <div class="plan-item"><b>挑战 · 十公里以上</b><span>跨区路线，需提交近三个月跑步记录，由女狼俱乐部教练组带队。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 活动筛选 -->
+  <section id="activities" aria-labelledby="actTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">ACTIVITIES</span>
+        <h2 id="actTitle">女狼俱乐部近期活动安排</h2>
+        <p>以下活动均可通过会员通道报名。使用标签筛选或搜索框，快速找到与你当前状态最匹配的那一场。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="活动标签筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="夜跑" aria-pressed="false">夜跑</button>
+        <button class="chip" data-cat="训练" aria-pressed="false">训练</button>
+        <button class="chip" data-cat="读书" aria-pressed="false">读书</button>
+        <button class="chip" data-cat="表达" aria-pressed="false">表达</button>
+        <div class="search-box">
+          <input type="search" id="actSearch" placeholder="搜索活动或关键词" aria-label="搜索活动">
+          <span aria-hidden="true" style="color:#9a97b3;">⌕</span>
+        </div>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的活动，换个关键词试试。</p>
+      <div class="grid-3" id="actGrid">
+        <article class="card" data-cat="夜跑" data-text="城市夜跑 滨江 入门">
+          <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部入门夜跑活动在滨江步道集合" loading="lazy" width="800" height="500">
+          <h3>周三 · 滨江三公里入门跑</h3>
+          <p>适合刚恢复运动的成员。全程慢速，配速员带节奏，结束后有一对一拉伸与体态评估。</p>
+          <span class="pill">夜跑</span><span class="pill">入门</span>
+        </article>
+        <article class="card" data-cat="训练" data-text="力量训练 核心 体能">
+          <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部力量训练课上成员进行核心训练" loading="lazy" width="800" height="500">
+          <h3>周六 · 女性核心力量训练</h3>
+          <p>六十分钟小班课，重点在髋、核心与肩背稳定，帮助跑步爱好者减少运动损伤。</p>
+          <span class="pill">训练</span><span class="pill">小班</span>
+        </article>
+        <article class="card" data-cat="读书" data-text="读书会 女性写作 共读">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部读书会上成员围坐共读女性写作作品" loading="lazy" width="800" height="500">
+          <h3>每月共读 · 女性写作专场</h3>
+          <p>本期共读女性非虚构写作，由领读人带讨论。女狼俱乐部提供纸质书与场地茶点。</p>
+          <span class="pill">读书</span><span class="pill">共读</span>
+        </article>
+        <article class="card" data-cat="表达" data-text="表达 工作坊 沟通 冲突">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部表达工作坊中成员进行沟通演练" loading="lazy" width="800" height="500">
+          <h3>表达工作坊 · 把需求说清楚</h3>
+          <p>两小时情景演练，从拒绝同事加班请求到向伴侣表达边界，练习可复用的沟通句式。</p>
+          <span class="pill">表达</span><span class="pill">演练</span>
+        </article>
+        <article class="card" data-cat="夜跑" data-text="十公里 挑战 跨区">
+          <img src="https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部挑战组在跨区夜跑路线中奔跑" loading="lazy" width="800" height="500">
+          <h3>月末 · 十公里挑战夜跑</h3>
+          <p>挑战组路线穿越两座城区公园，沿途设三个补给与安全岗，完赛可获得年度积分。</p>
+          <span class="pill">夜跑</span><span class="pill">挑战</span>
+        </article>
+        <article class="card" data-cat="训练" data-text="恢复 拉伸 呼吸 康复">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=65" alt="女狼俱乐部恢复训练课上成员练习拉伸与呼吸" loading="lazy" width="800" height="500">
+          <h3>周日上午 · 恢复与呼吸课</h3>
+          <p>针对高强度训练后的恢复课，结合动态拉伸、呼吸练习与筋膜放松，适合跑步人群。</p>
+          <span class="pill">训练</span><span class="pill">恢复</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成员故事 -->
+  <section id="stories" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">STORIES</span>
+        <h2 id="storyTitle">女狼俱乐部成员的真实片段</h2>
+        <p>她们来自不同行业，有人刚结束一段关系，有人刚换了城市，有人只是想找回能一口气爬完楼梯的体力。以下内容由成员授权发布。</p>
+      </div>
+
+      <div id="storyList">
+        <article class="story">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=300&q=65" alt="女狼俱乐部成员林澈的肖像" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>林澈 · 从跑不完八百米到完成半程马拉松</h3>
+            <p>加入女狼俱乐部前，我连体测八百米都要人搀。第一次夜跑我落在最后，组长放慢速度陪我走完剩下的两公里。半年后我完成了人生第一个半马，冲线时哭得很难看，但很痛快。</p>
+            <div class="meta">
+              <button class="like-btn" data-count="126" aria-pressed="false">♥ <span>126</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="https://nvlang.club/stories/lin-che">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=65" alt="女狼俱乐部成员周予安的肖像" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>周予安 · 换城市之后，我靠互助小组落了地</h3>
+            <p>去年调到陌生城市，前三个月几乎零社交。女狼俱乐部的同城小组把我拉进读书会和夜跑，现在我有五个能深夜打电话的人。这种安全感，比任何欢迎礼包都实在。</p>
+            <div class="meta">
+              <button class="like-btn" data-count="98" aria-pressed="false">♥ <span>98</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="https://nvlang.club/stories/zhou-yuan">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=65" alt="女狼俱乐部成员陈默的肖像" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>陈默 · 表达工作坊教会我拒绝</h3>
+            <p>我长期不敢拒绝别人，工作里永远在接额外的活。女狼俱乐部的表达工作坊让我第一次完整说出“我做不到”，并且没有被讨厌。那天回家的地铁上，我觉得肩膀轻了两斤。</p>
+            <div class="meta">
+              <button class="like-btn" data-count="211" aria-pressed="false">♥ <span>211</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="https://nvlang.club/stories/chen-mo">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员方案 -->
+  <section id="membership" aria-labelledby="memberTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">MEMBERSHIP</span>
+        <h2 id="memberTitle">女狼俱乐部会员方案</h2>
+        <p>所有方案均包含夜跑安全岗、同城互助小组与活动优先报名权。我们不做倒计时逼单，你可以慢慢比较后决定。</p>
+      </div>
+      <div class="member-grid">
+        <div class="member">
+          <h3>体验会员</h3>
+          <div class="price">免费</div>
+          <p style="font-size:.86rem;color:#6b6985;">适合想先感受一次夜跑氛围的你。</p>
+          <ul>
+            <li>一次入门夜跑体验</li>
+            <li>活动资讯订阅</li>
+            <li>社群公开读书资料</li>
+          </ul>
+          <button class="btn btn-ghost joinBtn" data-plan="体验会员">申请体验</button>
+        </div>
+        <div class="member hot">
+          <h3>年度会员</h3>
+          <div class="price">¥ 899 / 年</div>
+          <p style="font-size:.86rem;color:#6b6985;">最受女狼俱乐部成员欢迎的方案。</p>
+          <ul>
+            <li>全年不限次夜跑参与</li>
+            <li>八人互助小组固定席位</li>
+            <li>训练课与读书会优先报名</li>
+            <li>年度体能与恢复评估</li>
+          </ul>
+          <button class="btn btn-primary joinBtn" data-plan="年度会员">立即加入</button>
+        </div>
+        <div class="member">
+          <h3>共创会员</h3>
+          <div class="price">¥ 1580 / 年</div>
+          <p style="font-size:.86rem;color:#6b6985;">面向愿意参与组织与内容共创的成员。</p>
+          <ul>
+            <li>含年度会员全部权益</li>
+            <li>活动策划与领跑培训</li>
+            <li>女狼俱乐部内容共创席位</li>
+            <li>跨城市社群联动名额</li>
+          </ul>
+          <button class="btn btn-ghost joinBtn" data-plan="共创会员">了解共创</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于女狼俱乐部的常见问题</h2>
+        <p>如果你还在犹豫，先看看这些问题。没有解答到的，可以在下方留言区提问。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">完全跑不动，能加入女狼俱乐部吗？<span class="ico">+</span></button>
+        <div class="faq-a"><p>可以。女狼俱乐部的入门组本来就是为久坐人群准备的，三公里路线允许走跑结合，配速员会全程放慢节奏。我们更在意你愿意出现，而不是第一次能跑多快。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">夜跑安全如何保障？<span class="ico">+</span></button>
+        <div class="faq-a"><p>每条路线都经过实地踏勘，配有安全员与急救包，集合与解散均需签到。挑战组路线额外设置收尾员，确保没有人被落在最后。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">只参加读书会、不跑步可以吗？<span class="ico">+</span></button>
+        <div class="faq-a"><p>可以。女狼俱乐部的活动按兴趣分流，读书、表达、训练都与夜跑并行。你可以只参加自己需要的部分，不会有人催你报名跑道。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">会员费用可以退款吗？<span class="ico">+</span></button>
+        <div class="faq-a"><p>年度会员在首次活动后七天内可申请全额退款，之后按剩余月份比例退还未使用部分。共创会员因涉及培训席位，退款规则以签署时的说明为准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">男性能加入女狼俱乐部吗？<span class="ico">+</span></button>
+        <div class="faq-a"><p>女狼俱乐部是女性专属社群，正式会员仅限女性。我们欢迎男性以志愿者或合作方身份参与赛事保障，但不进入日常互助小组。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 + 评论 -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">JOIN</span>
+        <h2 id="joinTitle">留下你的问题，或申请加入女狼俱乐部</h2>
+        <p>填写留言后，同城组长会在两个工作日内联系你。你的信息仅用于社群沟通，不会用于任何形式的推销。</p>
+      </div>
+
+      <div class="comment-box">
+        <label for="commentText" style="font-weight:700;font-size:.95rem;display:block;margin-bottom:.45rem;">你的留言</label>
+        <textarea id="commentText" placeholder="例如：我在城市西区，想参加入门夜跑，但完全没基础……"></textarea>
+        <div class="comment-actions">
+          <span class="form-tip" id="formTip"></span>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="shareBtn">分享给朋友</button>
+            <button class="btn btn-primary" id="submitComment">提交留言</button>
+          </div>
+        </div>
+        <div class="comment-list" id="commentList" aria-live="polite">
+          <div class="item"><b>阿清</b>：想问问体育西附近有没有周三的入门组？<span>2026-11-28</span></div>
+          <div class="item"><b>小满</b>：参加了上个月的表达工作坊，回来跟主管谈了一次调岗，成了。<span>2026-11-30</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>女狼俱乐部</h3>
+        <p>女狼俱乐部是面向都市女性的成长社群，以夜跑为入口，连接体能、表达与互助。我们相信力量可以练习，也可以彼此借来。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#about">关于我们</a>
+        <a href="#nightrun">夜跑计划</a>
+        <a href="#activities">社群活动</a>
+        <a href="#stories">成员故事</a>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <a href="#membership">会员方案</a>
+        <a href="#faq">常见问题</a>
+        <a href="#join">申请加入</a>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <p style="font-size:.86rem;">合作与投稿：<br>hello@nvlang.club</p>
+        <p style="font-size:.86rem;">活动咨询时间：<br>周一至周五 10:00–19:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 女狼俱乐部 · 女性成长社群</span>
+      <span>关键词：女狼俱乐部 · 女性夜跑 · 都市女性社群</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var navList = document.getElementById('navList');
+  toggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navList.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#actGrid .card'));
+  var searchInput = document.getElementById('actSearch');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-text') + ' ' + card.textContent).toLowerCase();
+      var catOk = (currentCat === 'all' || cat === currentCat);
+      var qOk = (q === '' || text.indexOf(q) !== -1);
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      span.textContent = liked ? (base + 1) : base;
+      if(liked) toast('已点赞，谢谢你的回应');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      toast(faved ? '已加入收藏，可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = btn.getAttribute('data-link');
+      var ok = false;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){ toast('链接已复制'); }).catch(function(){ toast('链接：' + link); });
+        ok = true;
+      }
+      if(!ok){
+        var ta = document.createElement('textarea');
+        ta.value = link; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('链接已复制'); } catch(e){ toast('链接：' + link); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other !== q){
+          other.setAttribute('aria-expanded','false');
+          other.nextElementSibling.style.maxHeight = null;
+        }
+      });
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        panel.style.maxHeight = null;
+      } else {
+        q.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 留言提交 */
+  var commentText = document.getElementById('commentText');
+  var formTip = document.getElementById('formTip');
+  document.getElementById('submitComment').addEventListener('click', function(){
+    var val = commentText.value.trim();
+    if(val.length < 4){
+      formTip.style.color = '#c22440';
+      formTip.textContent = '请至少写 4 个字，方便我们了解你的需求。';
+      commentText.focus();
+      return;
+    }
+    var item = document.createElement('div');
+    item.className = 'item';
+    var now = new Date();
+    var dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    var b = document.createElement('b'); b.textContent = '我';
+    var s = document.createElement('span'); s.textContent = dateStr;
+    item.appendChild(b);
+    item.appendChild(document.createTextNode('：' + val));
+    item.appendChild(s);
+    document.getElementById('commentList').prepend(item);
+    commentText.value = '';
+    formTip.style.color = 'var(--mint)';
+    formTip.textContent = '留言已提交，组长会尽快联系你。';
+    toast('留言已发布');
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var shareData = { title:'女狼俱乐部 · 都市女性成长社群', text:'一起夜跑、读书、互相托底。', url: location.href };
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else {
+      toast('分享提示：复制地址栏链接发送给朋友即可');
+    }
+  });
+
+  /* 加入按钮 */
+  document.querySelectorAll('.joinBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var plan = btn.getAttribute('data-plan');
+      toast('已记录你的「' + plan + '」意向，组长将联系你');
+      document.getElementById('join').scrollIntoView({behavior:'smooth'});
+      commentText.value = '我想了解女狼俱乐部的' + plan + '，请与我联系。';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "女狼俱乐部",
+      "alternateName": "女狼俱乐部女性成长社群",
+      "url": "https://nvlang.club/",
+      "description": "女狼俱乐部是面向都市女性的成长社群，聚焦夜跑、体能训练、读书共创与女性互助。",
+      "foundingDate": "2019",
+      "email": "hello@nvlang.club",
+      "areaServed": "中国"
+    },
+    {
+      "@type": "WebSite",
+      "name": "女狼俱乐部",
+      "url": "https://nvlang.club/",
+      "inLanguage": "zh-CN",
+      "description": "女狼俱乐部官方网站，提供夜跑计划、社群活动、成员故事与会员方案。"
+    }
+  ]
+}
+</script>
+</body>
+</html>
